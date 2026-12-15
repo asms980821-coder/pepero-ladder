@@ -1061,17 +1061,22 @@ async function refresh(){
     }
     if(stateCid()){ await loadShare(stateCid()); }
     if(stateCid() && S.internal) await loadVLinks(stateCid());
-    if(S.internal && !stateCid()){
-      const pend = (S.load?.campaigns||[]).filter(c=>!S.shareKnown[c.id]).slice(0,10);
-      if(pend.length) Promise.all(pend.map(c=>loadShare(c.id).catch(()=>{}))).then(()=>{
-        if(S.route!=='campaign') render();
-      });
-    }
+    prefetchShares();
   } catch(e){}
   render();
   requestAnimationFrame(()=>window.scrollTo(0,y));
 }
 function stateCid(){ return S.route==='campaign' ? S.cid : null; }
+/* 홈 카드에 '시트 열기'를 띄우려면 업체별 시트 링크를 미리 확인해 둔다(서버 모드). */
+function prefetchShares(){
+  if(!S.internal) return;
+  const pend = (S.load?.campaigns||[]).filter(c=>!S.shareKnown[c.id]).slice(0,10);
+  if(!pend.length) return;
+  pend.forEach(c=>{ S.shareKnown[c.id] = true; });
+  Promise.all(pend.map(c=>loadShare(c.id).catch(()=>{}))).then(()=>{
+    if(S.route!=='campaign') render();
+  });
+}
 async function loadVLinks(cid){
   if(!S.internal || !cid) return;
   try { const r = await api('campaigns/'+cid+'/vlink'); if(r.ok) S.vlink[cid] = r; } catch(e){}
@@ -1270,6 +1275,7 @@ function renderDay(){
 
 /* ---------------- 홈 ---------------- */
 function renderHome(){
+  prefetchShares();
   const camps = (S.load?.campaigns || []).slice().sort((a,b)=> (a.v_date||'9999-99-99').localeCompare(b.v_date||'9999-99-99'));
   const cur = {0:0,1:0,2:0,3:0};
   camps.forEach(c=>{ const f = flow(c); if(!f.allDone) cur[f.cur]++; });
