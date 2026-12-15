@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>코워크 시트</title>
+<title>업무 로직 시트</title>
 <style>
   :root{--g:#0f8a4f;--ink:#141819;--dim:#6b767d;--line:#dfe4e6;--bg:#f6f7f7}
   *{box-sizing:border-box}
@@ -25,7 +25,7 @@
 </style>
 </head>
 <body>
-  <h1>코워크 시트</h1>
+  <h1>업무 로직 시트</h1>
   <p class="s">업종을 고르고 버튼을 누르면 시트가 만들어져요.</p>
 
   <div class="inds" id="inds">
@@ -61,7 +61,7 @@
     var d = new Date();
     var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
     var who = client.value.trim();
-    return "OFF-AIR 코워크 · " + ind + " · " + (who ? who + " " + day : day + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()));
+    return "OFF-AIR 업무 로직 · " + ind + " · " + (who ? who + " " + day : day + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()));
   }
   function link(){
     return "https://docs.google.com/spreadsheets/d/" + TPL[ind] + "/copy?title=" + encodeURIComponent(title());
