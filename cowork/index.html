@@ -614,6 +614,8 @@
   .chkin input{flex:1;min-width:0;min-height:36px}
   .chkin .btn{flex:0 0 auto}
   #sp[hidden]{display:none}
+  .ml a, .block a[href^="http"]{color:var(--signal-ink);text-decoration:none}
+  .ml a:active, .block a[href^="http"]:active{opacity:.7}
 
   @media (prefers-reduced-motion:reduce){ *{transition:none !important;animation:none !important} }
 </style>
@@ -1386,6 +1388,7 @@ function tabSetup(c){
   const assets = c.assets || [];
   const sh = sheetOf(c.id) || {};
   const todo = (c.todo||[]).filter(Boolean);
+  const k = c.counts || {};
   return `
   <section class="block">
     <div class="block-h"><span class="block-t">업무 로직 시트</span>
@@ -1394,6 +1397,7 @@ function tabSetup(c){
     <div class="ml"><span>시트</span><b>${sh.url? `<a href="${esc(sh.url)}" target="_blank" rel="noreferrer">시트 열기 ↗</a>` : '미정'}</b></div>
     ${sh.src? `<div class="ml"><span>동기화 원본</span><b><a href="${esc(sh.src.url)}" target="_blank" rel="noreferrer">${esc(sh.src.tab)} 탭 ↗</a></b></div>` : ''}
     <div class="ml"><span>시트 만든 때</span><b>${esc(sh.at||'—')}</b></div>
+    <div class="ml"><span>진행</span><b>신청 ${k.applicants||0} · 전달 ${k.delivered||0} · 확정 ${k.picked||0} · 배정 ${k.assigned||0} · 영상 ${k.videos||0}</b></div>
     ${todo.length? `<div class="ml"><span>아직 미정</span><b>${esc(todo.join(' · '))}</b></div>` : ''}
     <button class="btn ${sh.url?'':'ion'} full" data-act="sheet" data-id="${esc(c.id)}" style="margin-top:11px">${sh.url? '시트 관리 · 새 시트 만들기' : '시트 만들기'}</button>
     <p class="hint" style="margin-top:8px">시트를 만들면 구글 사본이 새 창에서 열립니다. 구글은 사본 주소를 알려주지 않으니, 열린 시트 주소를 복사해 [시트 관리]에 붙여넣으면 이 업체 카드에 '시트 열기'로 남습니다.</p>
